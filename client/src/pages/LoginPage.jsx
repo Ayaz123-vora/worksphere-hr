@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -115,6 +115,10 @@ export default function LoginPage() {
               Employee (Rahul)
             </button>
           </div>
+        </div>
+
+        <div className="auth-switch">
+          New to WorkSphere? <Link to="/register">Create an account</Link>
         </div>
       </div>
     </div>

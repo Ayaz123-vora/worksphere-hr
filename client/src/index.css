@@ -625,6 +625,49 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.auth-switch {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.role-option {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 6px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #fff;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.role-option:hover {
+  background-color: #f8fafc;
+}
+
+.role-option.selected {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.role-option strong {
+  display: block;
+  font-size: 13px;
+}
+
+.role-option span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 /* States */
 .state-box {
   padding: 36px 20px;

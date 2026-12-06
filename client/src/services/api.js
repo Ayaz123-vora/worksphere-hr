@@ -17,10 +17,14 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401 && !err.config?.url?.includes('/auth/login')) {
+    if (
+      err.response?.status === 401 &&
+      !err.config?.url?.includes('/auth/login') &&
+      !err.config?.url?.includes('/auth/register')
+    ) {
       localStorage.removeItem('worksphere_token');
       localStorage.removeItem('worksphere_user');
-      if (window.location.pathname !== '/login') {
+      if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
         window.location.href = '/login';
       }
     }
@@ -30,6 +34,8 @@ api.interceptors.response.use(
 
 export const authService = {
   login: (credentials) => api.post('/auth/login', credentials),
+  register: (data) => api.post('/auth/register', data),
+  getPublicDepartments: () => api.get('/auth/departments'),
   getMe: () => api.get('/auth/me'),
   changePassword: (data) => api.patch('/auth/change-password', data),
 };

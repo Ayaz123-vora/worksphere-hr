@@ -56,6 +56,15 @@ export const AuthProvider = ({ children }) => {
     return loggedInUser;
   };
 
+  const register = async (formData) => {
+    const res = await authService.register(formData);
+    const { token, user: registeredUser } = res.data;
+    localStorage.setItem('worksphere_token', token);
+    localStorage.setItem('worksphere_user', JSON.stringify(registeredUser));
+    setUser(registeredUser);
+    return registeredUser;
+  };
+
   const logout = () => {
     localStorage.removeItem('worksphere_token');
     localStorage.removeItem('worksphere_user');
@@ -63,7 +72,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
